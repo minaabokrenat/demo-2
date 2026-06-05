@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title> To-Do-List </title>
+    <link rel="stylesheet" href="css/styles.css" />
+
+</head>
+<body class="M">
+<div class="container">
+    <h1>My Tasks</h1>
+    <section class="card">
+        <h2 id="formTitle">Add Task</h2>
+
+        <form id="taskForm">
+            <input type="hidden" id="taskId" />
+
+            <label>Title</label>
+            <input id="title" required placeholder="For example: Play sport" />
+
+            <label>Description</label>
+            <textarea id="description" placeholder="Details..."></textarea>
+
+            <div class="grid">
+                <div>
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="TODO">TODO</option>
+                        <option value="IN_PROGRESS">IN_PROGRESS</option>
+                        <option value="DONE">DONE</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Priority</label>
+                    <select id="priority">
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM" selected>MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Due Date</label>
+                    <input id="dueDate" type="date" />
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" id="saveBtn">Save</button>
+                <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+            </div>
+
+            <p id="msg" class="msg"></p>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Tasks</h2>
+
+        <div class="filters">
+            <input id="searchQ" placeholder="Search by title..." />
+            <select id="filterStatus">
+                <option value="">All Status</option>
+                <option value="TODO">TODO</option>
+                <option value="IN_PROGRESS">IN_PROGRESS</option>
+                <option value="DONE">DONE</option>
+            </select>
+
+            <select id="filterPriority">
+                <option value="">All Priority</option>
+                <option value="LOW">LOW</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="HIGH">HIGH</option>
+            </select>
+
+            <button id="refreshBtn" class="secondary" type="button">Refresh</button>
+        </div>
+
+        <div id="tasksList" class="list"></div>
+    </section>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
